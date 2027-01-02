@@ -2,6 +2,221 @@
 function scene(RG){
 let dead=false;
 const oku=k=>{try{return localStorage.getItem(k)}catch(e){return null}},yazK=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* ================= DİL: Türkçe ya da İngilizce ================= */
+const DIL=(()=>{try{const d=localStorage.getItem('ec-dil');if(d)return d}catch(e){}try{if(Intl.DateTimeFormat().resolvedOptions().timeZone==='Europe/Istanbul')return'tr'}catch(e){}return(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en'})(),EN=DIL==='en';
+const dilSec=d=>{try{localStorage.setItem('ec-dil',d)}catch(e){}location.reload()};
+const SZ=Object.fromEntries(`Yağmur başladı, yollar kaygan.|It started to rain. Roads are slippery.
+Paz|Sun
+Pzt|Mon
+Sal|Tue
+Çar|Wed
+Per|Thu
+Cum|Fri
+Cmt|Sat
+Benzin|Fuel
+Hasar|Damage
+km/sa|km/h
+Benzin bitti. Yol yardımı çağırabilirsin.|Out of fuel. You can call roadside help.
+Benzin azaldı. Göstergeye dokun, en yakın benzinliğe git.|Fuel is low. Tap the gauge to find the nearest gas station.
+Araç bozuldu. Yol yardımı çağır.|The car broke down. Call roadside help.
+Araç ağır hasarlı, yavaşladı. Tamirciye götür.|Heavy damage slows the car down. Take it to the repair shop.
+Yol yardımı|Roadside help
+Tamir ettir|Repair
+Benzin al|Refuel
+Paran yok. Önce bir iş bitir.|You have no money. Finish a job first.
+Paran yettiği kadar benzin aldın.|You bought as much fuel as you could afford.
+Depo doldu.|The tank is full.
+Paran yettiği kadar tamir edildi.|Repaired as far as your money went.
+Araç tamir edildi.|The car is repaired.
+Yol yardımı geldi, araç çalışıyor.|Roadside help came. The car runs again.
+Önce elindeki işi bitir ya da bırak.|Finish or quit your current job first.
+Yolu göster|Show the way
+Araç sağlam|No damage
+Tamirciye git|Go to repair shop
+Yolda kalırsan gelir: biraz benzin koyar, aracı yürür hâle getirir. En çok ₺150|Comes when you are stranded: adds some fuel and gets the car moving. ₺150 at most
+Çağır|Call
+Kırmızıda geçtin. Ceza ₺50|You ran a red light. Fine: ₺50
+Bugün cumartesi: pazar kuruldu, haritada işaretli.|It is Saturday: the street market is open. See the map.
+Erkek|Man
+Kadın|Woman
+Gömlek, pantolon|Shirt, trousers
+Tişört, şort|T-shirt, shorts
+Uzun kollu|Long sleeves
+Bluz, kot|Blouse, jeans
+Elbise|Dress
+Pardösü, başörtüsü|Long coat, headscarf
+Ten|Skin
+Saç|Hair
+Üst|Top
+Alt|Bottom
+Örtü|Scarf
+Taksi|Taxi
+Motosiklet|Motorbike
+Hatchback|Hatchback
+Klasik sedan|Classic sedan
+Kurye scooter’ı|Delivery scooter
+Trafik polisi aracı|Traffic police car
+Hızlı motosiklet|Fast motorbike
+Minibüs|Minibus
+Pikap|Pickup
+Dolmuş|Dolmuş minibus
+Araç yola alındı.|The car was moved back to the road.
+1. şahıs|1st person
+3. şahıs|3rd person
+İş bul|Jobs
+Garaj|Garage
+Menü|Menu
+Radyo|Radio
+İşi bırak|Quit job
+Korna|Horn
+Siren|Siren
+Bin|Get in
+İn|Get out
+Fren|Brake
+Gaz|Gas
+Zıpla|Jump
+Gitmek istediğin yere dokun, yol çizilsin.|Tap where you want to go to draw a route.
+İş sürerken yol, işin adresine gider.|During a job the route leads to the job address.
+Yakınlaş|Zoom in
+Uzaklaş|Zoom out
+Kapat|Close
+Oyuncu|Player
+Vardın.|You have arrived.
+Yolcu taksi bekliyor. Taksinle gel.|The passenger wants a taxi. Come with your taxi.
+Yolcu geliyor, bekle.|The passenger is coming, wait.
+İşaretlediğin yer|Your marker
+İşareti kaldır|Remove marker
+geç kaldın|you are late
+Taksi yolcusu|Taxi passenger
+Taksinle yolcuyu al, istediği yere bırak. Hızlı ve kazasız sürersen bahşiş var.|Pick up a passenger with your taxi and drop them off. Drive fast and safely for a tip.
+Al|Take
+Kurye paketi|Delivery
+Paketi dükkândan al, adrese götür. Motosiklet, araba ya da yürüyerek olur.|Collect the package from the shop and deliver it by motorbike, by car or on foot.
+Çağırdığın araç yakınındaki yola gelir.|The vehicle you call comes to a road near you.
+Şu an kullanıyorsun|You are driving it
+Garajda|In the garage
+büyük yük, kuryede 1,5 kat ücret|big loads, 1.5x delivery pay
+arazide hızlı|fast off-road
+Satın al|Buy
+Grafik|Graphics
+Otomatik, cihazının hızını ölçüp görüntüyü kendi ayarlar. Seçince oyun yeniden açılır, kaydın durur.|Automatic measures your device and adjusts the picture. The game restarts when you choose; your save is kept.
+Otomatik|Automatic
+Önerilen, her cihaza uyar|Recommended, fits every device
+Hafif|Light
+En akıcı, sade görüntü|Smoothest, simple picture
+Orta|Medium
+Dengeli|Balanced
+Yüksek|High
+Güçlü cihazlar için, en ayrıntılı|For strong devices, most detail
+Seçili|Selected
+Seç|Choose
+Hava durumu|Weather
+Yağmur|Rain
+Yollar ıslanır, fren mesafesi uzar|Roads get wet and braking takes longer
+Kapalı|Off
+Açık|On
+Arada bir|Sometimes
+Sürekli|Always
+Kar yağışı|Snowfall
+Oyun takılırsa azalt ya da kapat|Reduce or turn off if the game stutters
+Az|Light
+Çok|Heavy
+Yerdeki kar|Snow on the ground
+Çatılar ve sokaklar beyaz, yollar kaygan olur|White roofs and streets, slippery roads
+Oyun durdu|Game paused
+Devam et|Continue
+Karakteri değiştir|Change character
+Sesi aç|Sound on
+Sesi kapat|Sound off
+Tam ekran|Full screen
+Tam ekrandan çık|Exit full screen
+Ana ekran|Main screen
+Karakterini oluştur|Create your character
+Adın|Your name
+Kişi|Person
+Kıyafet|Outfit
+Desen|Pattern
+Düz|Plain
+Çizgili|Striped
+Kareli|Checked
+Sakal|Beard
+Yok|None
+Kirli|Stubble
+Sakallı|Full beard
+Oyna|Play
+Geri|Back
+Taksin ve motosikletin yanında. Yaklaşıp “Bin”e bas.|Your taxi and motorbike are next to you. Walk up and press “Get in”.
+Yeni oyun|New game
+Kayıt silinsin mi? Evet|Delete your save? Yes
+Tarayıcın eski, oyun açılamadı. Tarayıcını güncelle ya da Chrome ile dene.|Your browser is too old for the game. Update it or try Chrome.
+Oyun açılamadı. Bağlantını kontrol edip sayfayı yenile.|The game could not start. Check your connection and reload the page.
+Oyun açılamadı. Sayfayı yenileyip yeniden dene.|The game could not start. Reload the page and try again.
+Bu tarayıcıda WebGL 2 kapalı; 3D sahne açılamıyor.|WebGL 2 is off in this browser, so the 3D scene cannot open.
+Bırakıldı.|Job cancelled.
+Önce dur.|Stop first.
+Yayaya yol ver.|Give way to pedestrians.
+Dikkatli sür, bahşiş düşüyor.|Drive carefully, your tip is shrinking.
+Yeni: dolmuş şoförü ol, radyoyu aç|New: drive a dolmuş, turn on the radio
+Selçuk ve Efes yükleniyor|Loading Selçuk and Ephesus
+Selçuk ve Efes yükleniyor…|Loading Selçuk and Ephesus…
+Benzinlik|Gas station
+Oto tamir|Repair shop
+Cumartesi pazarı|Saturday market
+Efes|Ephesus
+Ayasuluk Kalesi|Ayasuluk Castle
+İsa Bey Camii|İsa Bey Mosque
+Aziz Yuhanna Bazilikası|Basilica of St. John
+Artemis Tapınağı|Temple of Artemis
+Selçuk Garı|Selçuk Station
+Efes Müzesi|Ephesus Museum
+Otogar|Bus station
+Celsus Kütüphanesi|Library of Celsus
+Büyük Tiyatro|Great Theatre
+Hadrian Tapınağı|Temple of Hadrian
+Yamaç Evler|Terrace Houses
+Liman Caddesi|Harbour Street
+Meryem Kilisesi|Church of Mary
+Stadyum|Stadium
+Dolmuş şoförlüğü|Dolmuş driver
+Bu bir şehir minibüsü. Duraklardan yolcu al, para üstünü doğru ver, isteyen yolcuyu yolda indir.|A dolmuş is a shared minibus. Pick up passengers at stops, give the right change and let them off along the way.
+Dolmuşun yakınında. Bin, ilk durağa git.|Your dolmuş is nearby. Get in and drive to the first stop.
+Dolmuşa bin|Get in the dolmuş
+Kaptan, müsait bir yerde inecek var!|Driver, let me off anywhere you can stop!
+Müsait bir yerde dur!|Stop where it is safe!
+İyi günler kaptan, hayırlı işler!|Thanks driver, have a good day!
+Kaptan, geçtin ya!|Driver, you passed it!
+Yavaş kaptan, düşeceğiz!|Easy driver, we are falling over!
+Kaptan, para üstümü vermedin!|Driver, you did not give me my change!
+Üstü tamam, sağ ol kaptan.|That is right, thanks driver.
+Kaptan, eksik verdin!|Driver, this is too little!
+Fazla verdin, yolcu cebine attı.|You gave too much. The passenger kept it.
+Parayı tam verdi.|Paid with exact change.
+Son durak, herkes iniyor.|Last stop, everyone gets off.
+Yolcular biniyor.|Passengers are getting on.
+Yolcular binene kadar bekle.|Wait for the passengers to get on.
+Topladığın parayı aldın.|You kept the fares you collected.
+Yakında durak yok. Selçuk merkeze gel.|There are no stops nearby. Come to the centre of Selçuk.
+Hat bitti!|Route finished!
+Yolculardan toplanan|Fares collected
+Memnuniyet primi|Satisfaction bonus
+Bir tur daha|One more round
+Bitir|Finish
+Radyo kapandı.|Radio off.
+Radyo: Ege FM|Radio: Ege FM
+Radyo: Şehir FM|Radio: Şehir FM
+Radyo: Gece FM|Radio: Gece FM
+Hızlı ol, yol boş değil!|Hurry up, people are waiting!
+Şehir kuruluyor|Building the city
+Arkadaşına gönder|Send to a friend`.split('\n').map(l=>l.split('|')));
+const KL=[[/^En yakın benzinlik: (.+), (\d+) m\. Depoyu doldurmak (.+)$/,'Nearest gas station: $1, $2 m. Full tank $3'],[/^Benzin: %(\d+)$/,'Fuel: $1%'],[/^Hasar: %(\d+)$/,'Damage: $1%'],[/^Tamir (₺.+)$/,'Repair $1'],
+  [/^(.+) lütfen!$/,(a,b)=>CV(b)+', please!'],[/^Paketi aldın\. Götür: (.+)$/,(a,b)=>'You have the package. Take it to: '+CV(b)],[/^Yolcu indi\. (.+)$/,(a,b)=>'Passenger dropped off. '+CV(b)],[/^Teslim edildi\. (.+)$/,(a,b)=>'Delivered. '+CV(b)],[/^(₺\S+) bahşiş dahil\.$/,'$1 tip included.'],[/^Geç kaldığın için bahşiş yok\.$/,'No tip because you were late.'],
+  [/^Yolcuyu al: (.+)$/,(a,b)=>'Pick up: '+CV(b)],[/^Paketi al: (.+)$/,(a,b)=>'Collect package: '+CV(b)],[/^Yolcuyu bırak: (.+)$/,(a,b)=>'Drop off: '+CV(b)],[/^Teslim et: (.+)$/,(a,b)=>'Deliver to: '+CV(b)],[/^Yolcu bekliyor: (.+)$/,(a,b)=>'Passenger waiting: '+CV(b)],[/^Paket hazır: (.+)$/,(a,b)=>'Package ready: '+CV(b)],
+  [/^(\d+) sn$/,'$1 s'],[/^(\d+),(\d) km$/,'$1.$2 km'],[/^(\d+) m uzakta$/,'$1 m away'],[/^en çok (\d+) km\/sa$/,'top speed $1 km/h'],[/^(.+) artık senin\.$/,(a,b)=>CV(b)+' is yours now.'],[/^(.+) yolda, (\d+) m yakınında\.$/,(a,b,c)=>CV(b)+' is waiting, '+c+' m away.'],[/^(\d+) iş tamamladın\. 1 oyun saati 1 dakika sürer\.$/,'You finished $1 jobs. 1 game hour is 1 minute.'],[/^Grafik: (.+)$/,(a,b)=>'Graphics: '+CV(b)],
+  [/^(Paz|Pzt|Sal|Çar|Per|Cum|Cmt) (\d\d:\d\d)$/,(a,b,c)=>SZ[b]+' '+c],[/^(.+) rengi (\d+)$/,(a,b,c)=>CV(b)+' colour '+c],[/^Harita verisi: © $/,'Map data: © '],[/^Harita verisi yüklenemedi/,'Map data could not be loaded'],
+  [/^Durak (\d+)\/(\d+): (.+)$/,'Stop $1/$2: $3'],[/^Durak (\d+)\/(\d+)$/,'Stop $1/$2'],[/^Yolcu (\d+)\/(\d+)$/,'Passengers $1/$2'],[/^Memnuniyet %(\d+)$/,'Happy $1%'],[/^(\d+) kişi (₺\S+) uzattı\. Ücret (₺\S+)\. Üstü kaç\?$/,(a,b,c,d)=>(b==='1'?'1 person':b+' people')+' gave '+c+'. Fare: '+d+'. How much change?'],[/^(\d+) kişi indi\.$/,'$1 got off.'],[/^(\d+) yolcu taşıdın\. Yolcuların %(\d+) memnun\.$/,'You carried $1 passengers. Satisfaction: $2%.']];
+function CV(s){if(!EN||!s)return s;const a=s.match(/^(\s*)([\s\S]*?)(\s*)$/),t=a[2];if(!t)return s;if(t in SZ)return a[1]+SZ[t]+a[3];if(t.includes(' · '))return a[1]+t.split(' · ').map(CV).join(' · ')+a[3];for(const[r,y]of KL)if(r.test(s))return s.replace(r,y);for(const[r,y]of KL)if(r.test(t))return a[1]+t.replace(r,y)+a[3];return s}
+if(EN){document.documentElement.lang='en';const gez=n=>{if(n.nodeType===3){const c=CV(n.data);if(c!==n.data)n.data=c}else if(n.nodeType===1&&!/^(STYLE|SCRIPT|INPUT)$/.test(n.tagName)){const l=n.getAttribute('aria-label');if(l){const c=CV(l);if(c!==l)n.setAttribute('aria-label',c)}for(const k of n.childNodes)gez(k)}};gez(document.body);
+  new MutationObserver(L=>{for(const m of L)if(m.type==='characterData')gez(m.target);else for(const n of m.addedNodes)gez(n)}).observe(document.body,{subtree:true,childList:true,characterData:true})}
 // her cihaz kendi hızını bulur: kademe ölçülen kare süresine göre iner ya da çıkar
 const TEL=Math.min(screen.width,screen.height)<560,KAL=oku('ec-grafik')||'oto',KAY=oku('ec-sev'),SEV=[
 {cap:.6,hq:.2,bina:380,sis:.0024,agac:180,yer:900,rel:false,yar:2},
@@ -600,7 +815,7 @@ function hdPrograms(){
 }
 // model verisi farklar hâlinde saklanır; açılışta geri toplanır
 function coz(m,u){const g=new Set();for(const k in m){const[o,n,i,c]=m[k];if(g.has(o))continue;g.add(o);const a=u.slice(o,o+n*16),v=new Int32Array(12);for(let e=0;e<n;e++){const t=o+e*16;for(let q=0;q<4;q++){const w=v[q]=v[q]+(a[q*2*n+e]|a[(q*2+1)*n+e]<<8)&65535;u[t+q*2]=w&255;u[t+q*2+1]=w>>8}for(let q=0;q<8;q++)u[t+8+q]=v[4+q]=v[4+q]+a[(8+q)*n+e]&255}const b=u.slice(i,i+c*2);let x=0;for(let e=0;e<c;e++){const z=b[e]|b[c+e]<<8;x=x+(z>>>1^-(z&1))&65535;u[i+e*2]=x&255;u[i+e*2+1]=x>>8}}}
-const MODELS=()=>window.__models??=(async()=>{const g=async(u,k)=>{const r=await fetch('models/'+u+'?v=19797c203e');if(!r.ok)throw Error(u);return r[k]()};const[j,b,...im]=await Promise.all([g(HAFIF?'models-l.json':'models.json','json'),g(HAFIF?'geo-l.json':'geo.json','json').then(async o=>{const s=atob(o.z),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const b=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();if(b.byteLength!==o.n)throw Error('model eksik');return b}),...CK.flatMap(k=>['_c','_m'].map(e=>pic('models/'+k+e+'.png?v=19797c203e').then(b=>{if(!HAFIF)return b;const c=document.createElement('canvas');c.width=512;c.height=640;const x=c.getContext('2d',{colorSpace:'srgb'});x.imageSmoothingQuality='high';x.drawImage(b,0,0,512,640);b.close?.();return c})))]);coz(j.m,new Uint8Array(b));return{j,b,im}})();
+const MODELS=()=>window.__models??=(async()=>{const g=async(u,k)=>{const r=await fetch('models/'+u+'?v=38c76b255e');if(!r.ok)throw Error(u);return r[k]()};const[j,b,...im]=await Promise.all([g(HAFIF?'models-l.json':'models.json','json'),g(HAFIF?'geo-l.json':'geo.json','json').then(async o=>{const s=atob(o.z),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const b=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();if(b.byteLength!==o.n)throw Error('model eksik');return b}),...CK.flatMap(k=>['_c','_m'].map(e=>pic('models/'+k+e+'.png?v=38c76b255e').then(b=>{if(!HAFIF)return b;const c=document.createElement('canvas');c.width=512;c.height=640;const x=c.getContext('2d',{colorSpace:'srgb'});x.imageSmoothingQuality='high';x.drawImage(b,0,0,512,640);b.close?.();return c})))]);coz(j.m,new Uint8Array(b));return{j,b,im}})();
 async function loadModels(){let m;try{m=await MODELS()}catch(e){console.warn('Ayrıntılı modeller yüklenemedi, sade olanlar kullanılıyor',e);return}if(dead||gl.isContextLost())return;hdSetup(m)}
 function hdSetup(m){hdPrograms();const u8=new Uint8Array(m.b);hs2={};
   for(const k in m.j.m){const[o,n,i,c]=m.j.m[k],v=gl.createVertexArray();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,u8.subarray(o,o+n*16),gl.STATIC_DRAW);[[4,gl.SHORT,false,0],[4,gl.BYTE,true,8],[4,gl.UNSIGNED_BYTE,true,12]].forEach(([n,t,z,o],i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,t,z,16,o)});
@@ -1003,7 +1218,7 @@ function hayatKur(D){ // harita kurulurken: direkler, çizgiler, duraklar, tamir
 /* ---------- trafik: kırmızıda durma, öndeki araca uyma, durakta yolcu ---------- */
 function hizSinir(v,dt){if(v.x===undefined||v.yaw===null)return 99;let S=99;const fr=g=>sqrt(11*max(0,g)),ob=v.ty==='van'||v.dol?2.9:v.ty==='scoot'?.9:2.2;
   const e=ISE.get(v.a)?.get(v.b);if(e){const k=e.t-v.t-ob+.3;if(k>-1.2){const h=isHal(e);if(h!==2&&!(h===1&&k<v.v*v.v/13))S=min(S,fr(k))}}
-  if(v.dol){const d=DRE.get(v.a)?.get(v.b);if(!d)v.dk=null;else if(v.dk!==d){const k=d.t-v.t;if(k>-1){S=min(S,fr(k-.1));if(k<1.2&&v.v<2){v.db=(v.db??(d.dol=v,7.5))-dt;S=0;if(v.db<=0){v.dk=d;v.db=undefined;d.dol=null;d.bos=simT;d.inen=simT}}}}}
+  if(v.dol){const d=DRE.get(v.a)?.get(v.b);if(!d)v.dk=null;else if(v.dk!==d&&!d.benim){const k=d.t-v.t;if(k>-1){S=min(S,fr(k-.1));if(k<1.2&&v.v<2){v.db=(v.db??(d.dol=v,7.5))-dt;S=0;if(v.db<=0){v.dk=d;v.db=undefined;d.dol=null;d.bos=simT;d.inen=simT}}}}}
   if(v.gec>simT)return S;const S0=S,c=cos(v.yaw),s=sin(v.yaw);for(const o of mov){if(o===v)continue;const a=o.x-v.x,b=o.z-v.z;if(a>24||a<-24||b>24||b<-24)continue;const f=a*c+b*s;if(f<.4||f>24||abs(-a*s+b*c)>1.55||cos(o.yaw-v.yaw)<.45)continue;const g=f-ob-(o.ty==='van'||o.dol?3:o.ty==='scoot'?1:2.3)-1.1;S=min(S,g<0?0:sqrt(o.v*o.v*.8+11*g))}
   if(S<.3&&S0>.3){v.bk=(v.bk||0)+dt;if(v.bk>30){v.bk=0;v.gec=simT+4}}else v.bk=0;
   return S}
@@ -1052,12 +1267,12 @@ function pazarKur(){const TN=['#b3352c','#e9e4d8','#27568c','#d99a2b','#2d6b45']
 const pzMesh=u=>{if(HY?.pz&&pazarAcik()&&hypot(cam.x-PZ.c[0],cam.z-PZ.c[1])<(u?230:95)){gl.bindVertexArray(HY.pz.v);gl.drawArrays(gl.TRIANGLES,0,HY.pz.n)}};
 /* ---------- araç hâli: depo ve hasar ---------- */
 const yak=v=>v.yk??1,hsr=v=>v.hs||0,motor=v=>yak(v)>0&&hsr(v)<1,VE={};
-function yakitAdim(v,dt,gas){const C=CARS[v.k];if(gas&&yak(v)>0){v.yk=max(0,yak(v)-(abs(v.v)/13000+.00022)*dt*(C.bike?.6:1));if(v.yk===0){say('Benzin bitti. Yol yardımı çağırabilirsin.',4)}else if(v.yk<.15&&!v.yu){v.yu=1;say('Benzin azaldı. Göstergeye dokun, en yakın benzinliğe git.',4)}}if(yak(v)>.2)v.yu=0}
-function hasar(v,im,hx,hz){if(im<3||v.ht>simT)return;v.ht=simT+.5;const C=CARS[v.k],o=hsr(v);v.hs=min(1,o+(im-2.2)*.017);if(!C.bike){const l=hypot(hx,hz)||1,c=cos(v.yaw),s=sin(v.yaw),fx=-(hx*c+hz*s)/l,fz=-(-hx*s+hz*c)/l,k=min(C.L*1.52/max(.01,abs(fx)),.9/max(.01,abs(fz)));v.dn=[...(v.dn||[]),[+(fx*k).toFixed(2),0,+(fz*k).toFixed(2),+min(.2,.03+im*.01).toFixed(3)]].slice(-4)}
+function yakitAdim(v,dt,gas){const C=CARS[v.k];if(C.is)return;if(gas&&yak(v)>0){v.yk=max(0,yak(v)-(abs(v.v)/13000+.00022)*dt*(C.bike?.6:1));if(v.yk===0){say('Benzin bitti. Yol yardımı çağırabilirsin.',4)}else if(v.yk<.15&&!v.yu){v.yu=1;say('Benzin azaldı. Göstergeye dokun, en yakın benzinliğe git.',4)}}if(yak(v)>.2)v.yu=0}
+function hasar(v,im,hx,hz){if(im<3||v.ht>simT)return;v.ht=simT+.5;const C=CARS[v.k],o=hsr(v);v.hs=min(C.is?.45:1,o+(im-2.2)*.017);if(!C.bike){const l=hypot(hx,hz)||1,c=cos(v.yaw),s=sin(v.yaw),fx=-(hx*c+hz*s)/l,fz=-(-hx*s+hz*c)/l,k=min(C.L*1.52/max(.01,abs(fx)),.9/max(.01,abs(fz)));v.dn=[...(v.dn||[]),[+(fx*k).toFixed(2),0,+(fz*k).toFixed(2),+min(.2,.03+im*.01).toFixed(3)]].slice(-4)}
   if(v.hs>=1)say('Araç bozuldu. Yol yardımı çağır.',4);else if(o<.5&&v.hs>=.5)say('Araç ağır hasarlı, yavaşladı. Tamirciye götür.',4)}
 const dent=(u,o)=>{const a=new Float32Array(16);(o||[]).forEach((d,i)=>a.set(d,i*4));u['dn[0]']&&gl.uniform4fv(u['dn[0]'],a);u['dm[0]']&&gl.uniform4fv(u['dm[0]'],a)};
 const yakin=(x,z)=>{const m=game.me;let b=null,d=1e9;for(const q of BNZ){const e=hypot(q.x-m.x,q.z-m.z);if(e<d)d=e,b=q}return[b,d]};
-function yerIsi(){const m=game.me,v=m.veh;if(!v||abs(v.v)>1)return null;if(!motor(v))return['Yol yardımı',yardim];if(hsr(v)>.02&&TMR&&(hypot(TMR.x-m.x,TMR.z-m.z)<11||hypot(TMR.ix-m.x,TMR.iz-m.z)<9))return['Tamir ettir',()=>onar(v)];if(yak(v)<.97&&yakin()[1]<22)return['Benzin al',()=>doldur(v)];return null}
+function yerIsi(){const m=game.me,v=m.veh;if(!v||CARS[v.k].is||abs(v.v)>1)return null;if(!motor(v))return['Yol yardımı',yardim];if(hsr(v)>.02&&TMR&&(hypot(TMR.x-m.x,TMR.z-m.z)<11||hypot(TMR.ix-m.x,TMR.iz-m.z)<9))return['Tamir ettir',()=>onar(v)];if(yak(v)<.97&&yakin()[1]<22)return['Benzin al',()=>doldur(v)];return null}
 const yuv=a=>Math.ceil(a/5)*5,fiyB=v=>yuv((1-yak(v))*(CARS[v.k].bike?180:360)),fiyH=v=>yuv(hsr(v)*(CARS[v.k].bike?450:900));
 function doldur(v){const f=fiyB(v),k=min(1,game.money/f);if(k<=0)return say('Paran yok. Önce bir iş bitir.');v.yk=yak(v)+(1-yak(v))*k;pay(-min(f,game.money),k<1?'Paran yettiği kadar benzin aldın.':'Depo doldu.')}
 function onar(v){const f=fiyH(v),k=min(1,game.money/f);if(k<=0)return say('Paran yok. Önce bir iş bitir.');v.hs=hsr(v)*(1-k);if(v.hs<.02){v.hs=0;v.dn=null}pay(-min(f,game.money),k<1?'Paran yettiği kadar tamir edildi.':'Araç tamir edildi.')}
@@ -1079,6 +1294,7 @@ function hayatSahne(D,wait,dt){if(!HY)return;const G=game,m=G.me,K=D.kt=[],sem=(
   for(const d of DUR){if(uz(d.x,d.z)>80)continue;const v=d.dol,g=v?clamp(1-(v.db??0)/7.5,0,1):0,bek=simT-d.bos>20;if(bek)for(const k of[0,1,2]){if((d.i+k)%4===3)continue;const q=clamp(g*2.6-k*.5,0,1);if(q>=1)continue;const sx=d.kx+d.dx*(k*.9-.9),sz=d.kz+d.dz*(k*.9-.9),tx=v?v.x-sin(v.yaw)*1.1+cos(v.yaw)*.9:sx,tz=v?v.z+cos(v.yaw)*1.1+sin(v.yaw)*.9:sz;kisi(d.i*5+k*3,mix(sx,tx,q),mix(sz,tz,q),q>0?Math.atan2(tz-sz,tx-sx):d.yaw-PI/2,q>0?1.2:0,q*9,0)}
     const i=simT-(d.inen??-99);if(i<9)kisi(d.i+40,d.kx-d.dx*(1+i*1.3),d.kz-d.dz*(1+i*1.3),d.yaw+PI,1.3,i*5.7)}
   for(const v of mov)if(v.dol&&uz(v.x,v.z)<130){const a=ground(v.x+cos(v.yaw)*1.8,v.z+sin(v.yaw)*1.8),b=ground(v.x-cos(v.yaw)*1.8,v.z-sin(v.yaw)*1.8),W=rig(v.x,(a+b)/2+LKG,v.z,v.yaw,Math.atan2(a-b,3.6));K.push({k:'kutu',W:mul(W,new Float32Array([.09,0,0,0,0,.34,0,0,0,0,1.36,0,.75,2.72,0,1])),c:[.08,.16,.24],yz:1})}
+  dolTabela(K);
   // pazar kalabalığı
   if(pazarAcik()&&uz(...PZ.c)<110){const w=PZ.w.map(q=>[uz(q[0],q[1]),q]).sort((a,b)=>a[0]-b[0]).slice(0,HAFIF?9:sev<5?13:20);for(const[d,q]of w)if(d>.8)kisi(q[3],q[0],q[1],q[2]+sin(simT*.4+q[3])*.25,0,0,0)}
   // şemsiyeli yayalar
@@ -1107,6 +1323,52 @@ function sesAdim(dt){if(!au)return;if(!SS)sesKur();const G=game,m=G.me,t=au.c.cu
   if((SS.m-=dt)<0){SS.m=7+Math.random()*13;if(K&&gun&&hour<20&&YG.s<.3){const v=.014*ic*(.5+Math.random()*.5),n=2+floor(Math.random()*4),f=1150+Math.random()*350;for(let i=0;i<n;i++)kay(f*(1.15-i*.02),f*.72,.24,v*(1-i*.12),'sawtooth',i*.3)}}
   if(KMR.length&&K&&!(SS.l>simT)){let d=1e9;for(const k of KMR)d=min(d,hypot(k.x-m.x,k.z-m.z));if(d<55){SS.l=simT+11+Math.random()*14;for(let i=0;i<26;i++)beep(620+i*9,.025,.05*(1-d/60)*ic,'square',i*.055)}}}
 
+/* ================= DOLMUŞ ŞOFÖRLÜĞÜ ================= */
+const DUCRET=25,DKOL=14,dolAd=d=>d.ad??=(()=>{for(let R=0;R<40;R+=8)for(let i=0;i<8;i++){const r=nearRoad(d.x+cos(i*.785)*R,d.z+sin(i*.785)*R);if(r?.[3].n)return r[3].n}return'Selçuk'})();
+function dolRota(x,z,d){const s=segD([d.a.p,[d.x,d.z]],x,z);if(s[0]<7)return{p:[[x,z],[d.x,d.z]],L:hypot(d.x-x,d.z-z)};const r=route(x,z,...d.a.p),e=hypot(d.x-d.a.p[0],d.z-d.a.p[1]);r.p.push([d.x,d.z]);return{p:r.p,L:r.L+e}}
+function dolHat(){const m=game.me,Y=(x,z,L)=>L.map(d=>[hypot(d.x-x,d.z-z),d]).sort((a,b)=>a[0]-b[0]);const ilk=Y(m.x,m.z,DUR).slice(0,4).map(q=>[dolRota(m.x,m.z,q[1]).L,q[1]]).sort((a,b)=>a[0]-b[0])[0];if(!ilk||ilk[0]>2600)return null;const H=[ilk[1]];
+  while(H.length<6){const s=H[H.length-1],c=Y(s.x,s.z,DUR.filter(d=>!H.includes(d)&&!H.some(h=>hypot(h.x-d.x,h.z-d.z)<90))).slice(0,8).map(q=>[dolRota(s.x,s.z,q[1]).L,q[1]]).filter(q=>q[0]>260).sort((a,b)=>a[0]-b[0]);if(!c.length)break;H.push(c[0][1])}return H.length>2?H:null}
+function dolBasla(){const G=game,H=dolHat();if(!H)return say('Yakında durak yok. Selçuk merkeze gel.',4);let v=G.own.find(o=>o.k==='dolmus');if(!v){v={k:'dolmus',v:0,steer:0,spin:0,lean:0,yk:1,hs:0,dn:null};G.own.push(v);callCar(v)}v.hs=0;v.dn=null;
+  G.job={t:'dolmus',s:2,hit:0,h0:0,H,i:0,yol:0,top:0,kas:0,mem:100,faz:'git',q:[],soru:null,mb:null,a:{},b:{}};dolHedef();if(G.me.veh!==v)say('Dolmuşun yakınında. Bin, ilk durağa git.',4)}
+function dolHedef(){const j=game.job,d=j.H[j.i];for(const q of DUR)q.benim=q===d;d.bos=-99;j.faz='git';target({x:d.x-d.dz*(d.w/4),z:d.z+d.dx*(d.w/4),dur:d,n:dolAd(d)});j.mbT=j.yol>0&&Math.random()<.65?simT+5+Math.random()*9:1e9}
+const dolSoz=(t,m=0,s=3)=>{const j=game.job;j.mem=clamp(j.mem+m,0,100);say(t,s)};
+function dolSor(){const j=game.job,q=j.q.shift();if(!q){j.soru=null;return}const f=q*DUCRET,P=[50,100,200].filter(b=>b>f),tam=Math.random()<.25;j.top+=q;if(tam||!P.length){j.kas+=f;j.soru={bekle:1.1};say('Parayı tam verdi.',1.2);beep(900,.08);return}
+  const v=pickR(P),u=v-f,S=new Set([u]);for(const e of[10,-10,25,-25,5,-5,50].sort(()=>Math.random()-.5))if(S.size<3&&u+e>0&&u+e<v)S.add(u+e);j.soru={f,v,u,q,t:14,o:[...S].sort((a,b)=>a-b)};dolKart()}
+function dolKart(){const j=game.job,s=j?.soru,e=$g('#pu');e.hidden=!s?.o;if(e.hidden)return;e.innerHTML='';const p=document.createElement('p');p.textContent=s.q+' kişi '+lira(s.v)+' uzattı. Ücret '+lira(s.f)+'. Üstü kaç?';const b=document.createElement('div');for(const o of s.o){const q=document.createElement('button');q.textContent=lira(o);q.onclick=()=>dolVer(o);b.append(q)}e.append(p,b)}
+function dolVer(o){const j=game.job,s=j?.soru;if(!s?.o)return;j.kas+=s.v-o;if(o===s.u){dolSoz('Üstü tamam, sağ ol kaptan.',2,1.6);ding()}else if(o<s.u){dolSoz('Kaptan, eksik verdin!',-9,2);beep(200,.3,.1,'square')}else{dolSoz('Fazla verdin, yolcu cebine attı.',0,2);beep(260,.25,.1,'square')}j.soru={bekle:.9};dolKart()}
+function dolAdim(dt){const G=game,j=G.job,m=G.me,v=m.veh?.k==='dolmus'?m.veh:null,d=j.H[j.i],son=j.i===j.H.length-1;if(j.hit>j.h0){j.h0=j.hit;if(j.yol)dolSoz('Yavaş kaptan, düşeceğiz!',-8,2)}
+  if(j.faz==='git'){if(!v)return;const u=hypot(d.x-m.x,d.z-m.z);
+    if(u<10&&abs(v.v)<.8){j.faz='dur';j.ft=0;j.mb=null;const inen=son?j.yol:min(j.yol,floor(Math.random()*3)*(j.i>1?1:j.i?.5:0)|0),bin=son?0:min(DKOL-(j.yol-inen),1+floor(Math.random()*4));j.yol+=bin-inen;j.in=inen;j.q=[];for(let n=bin;n>0;){const k=min(n,Math.random()<.3?2:1);j.q.push(k);n-=k}d.dol={x:v.x,z:v.z,yaw:v.yaw,db:bin?7.5:0};d.bos=bin?-99:simT;if(inen){d.inen=simT;say(son?'Son durak, herkes iniyor.':inen+' kişi indi.',2.5)}else if(bin)say('Yolcular biniyor.',2);beep(700,.1);beep(560,.14,.1,'sine',.12);return}
+    if(!j.mb&&simT>j.mbT&&u>120&&v.v>4&&!ISK.some(k=>hypot(k.x-m.x,k.z-m.z)<32)){j.mb={t:15};j.mbT=1e9;say('Kaptan, müsait bir yerde inecek var!',4);beep(760,.12);beep(760,.12,.12,'sine',.18)}
+    if(j.mb){j.mb.t-=dt;if(abs(v.v)<.7){j.mb=null;j.yol--;const c=cos(v.yaw),s=sin(v.yaw);G.after={ch:YOLCU(),x:v.x-s*2.1+c,z:v.z+c*2.1+s,t:9};dolSoz('İyi günler kaptan, hayırlı işler!',4)}else if(j.mb.t<0){j.mb=null;dolSoz('Kaptan, geçtin ya!',-10)}}
+    return}
+  j.ft+=dt;if(d.dol&&d.dol.db!==undefined)d.dol.db=max(0,7.5-j.ft*1.9);const s=j.soru;
+  if(v&&abs(v.v)>2.2){if(s?.o){j.kas+=s.v-0;j.kas-=s.u;dolSoz('Kaptan, para üstümü vermedin!',-10)}else if(j.ft<2.5)dolSoz('Yolcular binene kadar bekle.',-4,2);for(const q of j.q){j.kas+=q*DUCRET;j.top+=q}j.q=[];j.soru=null;dolKart();return bitti()}
+  if(s){if(s.o){if((s.t-=dt)<0){j.mem=max(0,j.mem-5);s.t=12;say('Hızlı ol, yol boş değil!',1.6)}}else if((s.bekle-=dt)<0)dolSor()}else if(j.q.length&&j.ft>1.4)dolSor();else if(!j.q.length&&j.ft>3)bitti();
+  function bitti(){d.dol=null;d.bos=simT;if(++j.i<j.H.length){dolHedef();return}for(const q of DUR)q.benim=0;const pr=Math.round(j.kas*.6*j.mem/100/5)*5;G.ds={top:j.top,kas:j.kas,pr,mem:Math.round(j.mem)};G.job=null;target(null);jobCard();G.done++;pay(j.kas+pr,'Hat bitti!');panel('dolson')}}
+function dolKaldir(){const G=game,v=G.own.find(o=>o.k==='dolmus');for(const q of DUR){if(q.benim){q.benim=0;if(q.dol&&!mov.includes(q.dol))q.dol=null}}$g('#pu').hidden=true;if(!v)return;if(G.me.veh===v){v.v=0;exitCar(1)}G.own.splice(G.own.indexOf(v),1)}
+function dolBirak(j){for(const s of[j])if(s.kas>0)pay(s.kas,'Topladığın parayı aldın.');dolKaldir()}
+function dolSonPanel(el,row){const s=game.ds;el('h2','Hat bitti!');el('p',s.top+' yolcu taşıdın. Yolcuların %'+s.mem+' memnun.');const e=$g('#pn'),sat=(a,b)=>{const r=el('div','',e,'sat'),d=el('div',a,r);el('b',b,r)};sat('Yolculardan toplanan',lira(s.kas));sat('Memnuniyet primi',lira(s.pr));const b=el('div','',e,'bar');el('button','Bir tur daha',b,'b a').onclick=()=>{panel();dolBasla()};el('button','Bitir',b,'b').onclick=()=>{panel();dolKaldir()}}
+const dolTabela=(K)=>{for(const o of game.own)if(o.k==='dolmus'&&o.on)K.push({k:'kutu',W:mul(rig(o.x,o.y+LKG,o.z,o.yaw,o.pt||0,o.lean||0),new Float32Array([.09,0,0,0,0,.34,0,0,0,0,1.36,0,.75,2.72,0,1])),c:[.08,.16,.24],yz:1})};
+/* ================= RADYO: müzik oyunun içinde üretilir, telif yok ================= */
+const RADAD=['Radyo kapandı.','Radyo: Ege FM','Radyo: Şehir FM','Radyo: Gece FM'];
+function radyoUret(n){const R=22050,f=m=>440*2**((m-69)/12);let sd=7;const r=()=>(sd=sd*16807%2147483647)/2147483647*2-1,bar=n===1?1.98:n===2?60/112*4:60/78*4,NB=8,N=Math.round(bar*NB*R),x=new Float32Array(N);
+  const koy=(t,d,g,s)=>{const i0=Math.round(t*R),L=Math.round(d*R);for(let i=0;i<L;i++)x[(i0+i)%N]+=g*s(i/R,i)};
+  const tel=(t,m,g,d=.9,y=.5)=>{const P=Math.max(2,Math.round(R/f(m))),b=new Float32Array(P);let o=0;for(let i=0;i<P;i++){o=o*(1-y)+r()*y;b[i]=o*1.6}koy(t,d,g,(q,i)=>{const k=i%P,v=b[k];b[k]=.4975*(v+b[(k+1)%P]);return v*Math.min(1,(d-q)*14)})};
+  const davul=(t,g,a=52,b=70)=>koy(t,.34,g,q=>Math.sin(2*Math.PI*(a*q+b/30*(1-Math.exp(-q*30))))*Math.exp(-q*11)),tek=(t,g,k=42)=>{let h=0;koy(t,.16,g,q=>{const w=r(),v=w-h;h=w;return v*Math.exp(-q*k)})},bas=(t,m,d,g)=>koy(t,d,g,q=>{const p=2*Math.PI*f(m)*q;return Math.tanh(1.6*Math.sin(p)+.35*Math.sin(2*p))*Math.min(1,q*90)*Math.min(1,(d-q)*18)});
+  const ped=(t,A,d,g)=>{for(const[k,m]of A.entries())koy(t,d,g,q=>{const p=2*Math.PI*f(m)*q;return(Math.sin(p+k)+.45*Math.sin(p*1.004)+.18*Math.sin(p*2))*Math.min(1,q*3)*Math.min(1,(d-q)*3)})};
+  if(n===1){const e=bar/9,M=[[74,0,75,78,0,79,78,75,74],[79,0,78,75,0,78,75,74,72],[74,0,75,78,0,79,81,0,79],[78,75,0,74,72,0,74,0,0],[81,0,82,81,79,0,78,0,79],[78,0,79,78,75,0,74,75,78],[79,78,75,78,75,74,75,74,72],[70,0,72,74,0,75,74,0,0]],K=[50,50,50,48,55,50,48,50];
+    for(let b=0;b<NB;b++){const t=b*bar;for(let i=0;i<9;i++){const m=M[b][i];if(m){tel(t+i*e,m-12,.34,1.1,.62);tel(t+i*e+.008,m,.13,.7,.8)}}for(const i of[0,2,4,6])tel(t+i*e,K[b],.2,1.2,.35);davul(t,.55);davul(t+4*e,.38);davul(t+6*e,.44);for(const i of[2,3,5,7,8])tek(t+i*e,.07+.05*(i===7));bas(t,K[b]-12,e*3.6,.11);bas(t+4*e,K[b]-12,e*1.8,.09);bas(t+6*e,K[b]-5,e*2.6,.09)}}
+  else{const q=bar/4,A=n===2?[[57,60,64],[53,57,60],[48,55,64],[55,59,62]]:[[62,65,69,72],[59,65,67,74],[60,64,67,71],[57,60,64,67]],B=n===2?[33,41,36,43]:[38,43,36,33],M=n===2?[76,0,74,72,0,72,74,0,72,0,69,0,72,74,0,0, 76,0,79,76,0,74,72,0,74,0,71,0,67,0,69,71]:[0,0,77,0,0,76,0,0,74,0,0,0,72,0,0,0, 0,0,76,0,0,74,0,71,0,0,67,0,0,0,0,0];
+    for(let b=0;b<NB;b++){const t=b*bar,k=b%4,a=A[k];ped(t,a,bar*.98,n===2?.022:.03);for(let i=0;i<4;i++){if(n===2){davul(t+i*q,.6);if(i%2)tek(t+i*q,.3,24);tek(t+(i+.5)*q,.12,60);bas(t+(i+.5)*q,B[k],q*.42,.17);bas(t+(i+.75)*q,B[k]+12,q*.2,.1)}else{if(i===0||i===2)davul(t+(i+(i?.5:0))*q,.5,46,40);if(i%2)tek(t+i*q+.012,.2,20);tek(t+i*q,.05,70);tek(t+(i+.62)*q,.035,80)}}
+      if(n===3){bas(t,B[k],q*1.6,.16);bas(t+2.5*q,B[k]+(k%2?7:12),q*1.1,.11)}for(let i=0;i<8;i++){const m=M[(b%4%2)*16/1/2*1+i+(b%2?0:0)+(b%4>1?8:0)]||0;if(m)tel(t+i*q/2+(n===3&&i%2?.03:0),m-(n===3?12:0),n===2?.24:.26,n===2?.5:1.3,n===2?.7:.3)}
+      if(n===2)for(let i=0;i<8;i++)tel(t+i*q/2+q/4,a[i%3]+12,.07,.3,.8)}if(n===3){let h=0;for(let i=0;i<N;i++){h=h*.9+r()*.1;x[i]+=h*.02+(Math.abs(r())>.9997?r()*.09:0)}}}
+  let p=0;for(const v of x)p=Math.max(p,Math.abs(v));for(let i=0;i<N;i++)x[i]=Math.tanh(x[i]/p*1.5)*.8;return x}
+const RAD={n:+oku('ec-radyo')||0,b:{}};
+function radyoDeg(){RAD.n=(RAD.n+1)%4;yazK('ec-radyo',RAD.n);say(RADAD[RAD.n],1.8);sound();beep(1200,.05,.06)}
+function radyoAdim(){if(!au)return;const v=game.me.veh,n=game.mode==='oyna'&&!game.mute&&v&&!CARS[v.k].bike?RAD.n:0,t=au.c.currentTime;if(RAD.c!==n){if(RAD.s){const s=RAD.s;RAD.g.gain.setTargetAtTime(0,t,.08);s.stop(t+.5);RAD.s=null}RAD.c=n;if(n){const git=()=>{if(RAD.c!==n||RAD.s)return;const s=au.c.createBufferSource(),g=au.c.createGain();s.buffer=RAD.b[n];s.loop=true;g.gain.value=0;s.connect(g);g.connect(au.c.destination);s.start();RAD.s=s;RAD.g=g};if(RAD.b[n])git();else setTimeout(()=>{const x=radyoUret(n),b=au.c.createBuffer(1,x.length,22050);b.copyToChannel(x,0);RAD.b[n]=b;git()},30)}}
+  if(RAD.s)RAD.g.gain.setTargetAtTime(game.panel?.05:.16,t,.15)}
+
 /* ================= OYUN: yürü, sür, taksi ve kurye ================= */
 let game=null;
 let dik=false;const loc=(x,y)=>dik?[y,innerWidth-x]:[x,y];
@@ -1125,9 +1387,10 @@ const CARS={
   moto2:{n:'Hızlı motosiklet',m:'moto',c:h3('#b3231d'),v:50,a:11,p:9000,wb:1.34,L:.55,bike:1},
   suv:{n:'SUV',m:'suv',c:h3('#f0f0ec'),v:42,a:6.5,p:15000,wb:2.65,L:1.4,off:19},
   van:{n:'Minibüs',m:'van',c:h3('#e9e9e4'),v:33,a:4.6,p:18000,wb:3.7,L:2,big:1},
+  dolmus:{n:'Dolmuş',m:'van',c:[.95,.95,.93],v:24,a:4.8,p:0,wb:3.7,L:2,is:1},
   pickup:{n:'Pikap',m:'pickup',c:h3('#3c4a3d'),v:38,a:5.8,p:22000,wb:3.22,L:1.8,off:17,big:1}};
-const lira=v=>'₺'+Math.round(v).toLocaleString('tr-TR');
-const SAVE='selcuk-oyun-1',readSave=()=>{try{return JSON.parse(localStorage.getItem(SAVE))}catch(e){return null}},store=()=>{if(!game||game.mode!=='oyna')return;const m=game.me;try{localStorage.setItem(SAVE,JSON.stringify({ch:game.ch,money:game.money,own:game.own.map(v=>v.k),ar:Object.fromEntries(game.own.map(v=>[v.k,[+yak(v).toFixed(3),+hsr(v).toFixed(3),v.dn||0]])),hour,done:game.done,x:m.x,z:m.z}))}catch(e){}};
+const lira=v=>'₺'+Math.round(v).toLocaleString(EN?'en-US':'tr-TR');
+const SAVE='selcuk-oyun-1',readSave=()=>{try{return JSON.parse(localStorage.getItem(SAVE))}catch(e){return null}},store=()=>{if(!game||game.mode!=='oyna')return;const m=game.me;try{localStorage.setItem(SAVE,JSON.stringify({ch:game.ch,money:game.money,own:game.own.map(v=>v.k).filter(k=>!CARS[k].is),ar:Object.fromEntries(game.own.map(v=>[v.k,[+yak(v).toFixed(3),+hsr(v).toFixed(3),v.dn||0]])),hour,done:game.done,x:m.x,z:m.z}))}catch(e){}};
 
 /* ---------- çarpışma ---------- */
 const gX=new Map();let gxOk=false;
@@ -1249,6 +1512,7 @@ const UI=`<style>
 #hiz{position:absolute;left:50%;bottom:max(46px,env(safe-area-inset-bottom));transform:translateX(-50%);text-align:center;font-size:44px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #000b}#hiz small{display:block;font-size:15px;margin-top:4px}
 #hiz{pointer-events:auto}#hiz .gs{display:flex;gap:8px;justify-content:center;margin-top:7px;font-size:13px;line-height:1;align-items:center}#hiz .gs i{display:block;width:74px;height:9px;border-radius:5px;background:#0008;border:1px solid #fffa;overflow:hidden}#hiz .gs u{display:block;height:100%;background:#fff}#hiz .gs.az u{background:#ff6a3d}
 #ist{position:absolute;left:50%;transform:translateX(-50%);bottom:max(150px,env(safe-area-inset-bottom));background:var(--tile)!important;color:#fff!important;pointer-events:auto}.kucuk #ist{bottom:96px}
+#pu{position:absolute;left:50%;bottom:max(140px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;background:#fff;color:var(--ink);border-radius:10px;padding:12px 16px 14px;box-shadow:0 6px 24px #0007;text-align:center;width:min(430px,56%);pointer-events:auto}#pu p{margin:0 0 10px;font-weight:600;font-size:17px;line-height:1.3}#pu div{display:flex;gap:10px;justify-content:center}#pu button{flex:1;min-height:52px;border:0;border-radius:8px;background:var(--tile);color:#fff;font-weight:600;font-size:20px}.kucuk #isk{left:134px;right:auto;width:306px}.kucuk #isk>div{padding:7px 12px}.kucuk #isk button{min-height:34px;margin:0}.kucuk #pu{bottom:84px;padding:8px 12px 10px;width:min(340px,46%)}.kucuk #pu p{font-size:15px;margin-bottom:7px}.kucuk #pu button{min-height:46px;font-size:18px}
 #soz{position:absolute;left:50%;top:27%;transform:translateX(-50%);background:var(--ink);padding:10px 18px;border-radius:8px;font-size:17px;max-width:min(80%,440px);text-align:center;opacity:0;transition:opacity .3s}
 .pan{position:absolute;color:var(--ink);background:#fff;border-radius:10px;padding:18px 20px;box-shadow:0 8px 30px #0006;overflow:auto;-webkit-user-select:none}
 .pan h2{font:400 26px/1.15 Marcellus,Georgia,serif;margin:0 0 10px}.pan p{margin:0 0 10px;color:var(--soft);font-weight:400}
@@ -1272,9 +1536,9 @@ const UI=`<style>
 .kucuk #mini{width:112px;height:112px}.kucuk #saat{top:130px;width:112px}.kucuk #isk{left:140px;right:190px}.kucuk #sag button{width:70px;height:70px;font-size:15px}.kucuk #sag #gaz,.kucuk #sag #zip{width:86px;height:86px}.kucuk #sag{bottom:16px;gap:9px}.kucuk #stick{left:20px;bottom:18px;width:126px;height:126px}.kucuk #para{font-size:20px;padding:5px 12px}.kucuk #hiz{font-size:32px;bottom:20px}.kucuk #yan{top:72px;right:14px;grid-auto-flow:column}.kucuk #yan button{min-height:40px;padding:0 10px;font-size:14px}.kucuk #fark{top:120px}.kucuk .pan{padding:12px 14px}.kucuk #yar .bar{position:sticky;bottom:-12px;background:#fff;margin:6px 0 -12px;padding:8px 0 12px}.kucuk #soz{top:84px;font-size:15px;padding:7px 14px;max-width:33%}.kucuk #bas button{min-height:46px;padding:0 18px;font-size:16px}
 </style>
 <div id="hud" hidden><button id="mini" aria-label="Büyük haritayı aç"><canvas width="336" height="336"></canvas></button><div id="saat"></div><div id="para"></div><div id="fark"></div>
-<div id="yan"><button id="gor">1. şahıs</button><button id="isb">İş bul</button><button id="gar">Garaj</button><button id="men">Menü</button></div>
+<div id="yan"><button id="gor">1. şahıs</button><button id="isb">İş bul</button><button id="gar">Garaj</button><button id="men">Menü</button><button id="rad" hidden>Radyo</button></div>
 <div id="isk" hidden><div><b></b><span></span><br><button id="birak">İşi bırak</button></div></div>
-<div id="stick"><i></i></div><div id="ok" hidden><i role="button" aria-label="Sola dön"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></i><i role="button" aria-label="Sağa dön"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></i></div><div id="hiz" hidden></div><button id="ist" class="act" hidden></button>
+<div id="stick"><i></i></div><div id="ok" hidden><i role="button" aria-label="Sola dön"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></i><i role="button" aria-label="Sağa dön"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></i></div><div id="hiz" hidden></div><button id="ist" class="act" hidden></button><div id="pu" hidden></div>
 <div id="sag"><button id="korna">Korna</button><button id="bin" hidden>Bin</button><button id="fren">Fren</button><button id="gaz">Gaz</button><button id="zip">Zıpla</button></div></div>
 <div id="bas" hidden></div><div id="soz" role="status"></div><div id="yar" class="pan" hidden></div><div id="pn" class="pan orta" hidden></div><div id="bharita" class="pan" hidden><canvas></canvas><div class="bar"><span class="n">Gitmek istediğin yere dokun, yol çizilsin.</span><button class="b" id="hy">Yakınlaş</button><button class="b" id="hu">Uzaklaş</button><button class="b a" id="hk">Kapat</button></div></div>`;
 let sozT=0;const say=(t,s=2.6)=>{const e=$g('#soz');e.textContent=t;e.style.opacity=1;clearTimeout(sozT);sozT=setTimeout(()=>e.style.opacity=0,s*1000)};
@@ -1303,11 +1567,11 @@ function miniMap(){const m=game.me,T=TILEM,S=1.7,N=952;if(hypot(m.x-T.x,m.z-T.z)
   const t=game.tgt;if(t){let dx=t.x-m.x,dz=t.z-m.z;const d=hypot(dx,dz),k=min(1,(R-13)/(d||1));g.beginPath();g.arc(m.x+dx*k,m.z+dz*k,8.5,0,7);g.fillStyle='#f0622d';g.strokeStyle='#fff';g.lineWidth=3;g.fill();g.stroke()}
   for(const d of DUR)if(hypot(d.x-m.x,d.z-m.z)<260)durakIm(g,d.kx,d.kz,PI/2+h,1);for(const o of mov)if(o.dol&&hypot(o.x-m.x,o.z-m.z)<260)dolIm(g,o.x,o.z,o.yaw,1);
   arrow(g,m.x,m.z,v?v.yaw:m.yaw,v?11:8);
-  g.setTransform(1,0,0,1,w/2,w/2);const nx=-sin(h)*0+cos(-PI/2-h-PI/2)*(w/2-20),ny=sin(-PI/2-h-PI/2)*(w/2-20);g.beginPath();g.arc(nx,ny,15,0,7);g.fillStyle='#14282d';g.fill();g.fillStyle='#fff';g.font='600 20px Figtree,system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('K',nx,ny+1)}
+  g.setTransform(1,0,0,1,w/2,w/2);const nx=-sin(h)*0+cos(-PI/2-h-PI/2)*(w/2-20),ny=sin(-PI/2-h-PI/2)*(w/2-20);g.beginPath();g.arc(nx,ny,15,0,7);g.fillStyle='#14282d';g.fill();g.fillStyle='#fff';g.font='600 20px Figtree,system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(EN?'N':'K',nx,ny+1)}
 const BM={x:0,z:0,s:.5};
 function bigMap(){const c=$g('#bharita canvas'),r=min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d'),s=BM.s*r;g.setTransform(1,0,0,1,0,0);paintMap(g,BM.x,BM.z,s,w,h,1);const q=(x,z)=>[(x-BM.x)*s+w/2,(z-BM.z)*s+h/2];
   if(game.rt)mapLine(g,game.rt.p.map(p=>q(...p)),5*r,'#0a84a0');g.font=`600 ${14*r}px Figtree,system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';const us=[];
-  for(const o of[...PLO,...PL])if(!o.hide&&(o.big?s/r<.16:s/r>=.16)){const[x,y]=q(o.x,o.z),tw=g.measureText(o.n).width;if(us.some(u=>abs(u[0]-x)<(u[2]+tw)/2+16*r&&abs(u[1]-y)<26*r))continue;us.push([x,y,tw]);g.fillStyle='#14282d';g.beginPath();g.roundRect(x-tw/2-8*r,y-12*r,tw+16*r,24*r,5*r);g.fill();g.fillStyle='#fff';g.fillText(o.n,x,y+r)}
+  for(const o of[...PLO,...PL])if(!o.hide&&(o.big?s/r<.16:s/r>=.16)){const[x,y]=q(o.x,o.z),tw=g.measureText(CV(o.n)).width;if(us.some(u=>abs(u[0]-x)<(u[2]+tw)/2+16*r&&abs(u[1]-y)<26*r))continue;us.push([x,y,tw]);g.fillStyle='#14282d';g.beginPath();g.roundRect(x-tw/2-8*r,y-12*r,tw+16*r,24*r,5*r);g.fill();g.fillStyle='#fff';g.fillText(CV(o.n),x,y+r)}
   if(s/r>.3)for(const d of DUR){const[x,y]=q(d.kx,d.kz);durakIm(g,x,y,0,1.15*r)}for(const o of mov)if(o.dol){const[x,y]=q(o.x,o.z);dolIm(g,x,y,o.yaw,1.1*r)}
   for(const o of game.own)if(o.on&&o!==game.me.veh){const[x,y]=q(o.x,o.z);g.beginPath();g.arc(x,y,7*r,0,7);g.fillStyle=o.k==='taksi'?'#f3b912':'#14282d';g.strokeStyle='#fff';g.lineWidth=2*r;g.fill();g.stroke()}
   if(game.tgt){const[x,y]=q(game.tgt.x,game.tgt.z);g.beginPath();g.arc(x,y,10*r,0,7);g.fillStyle='#f0622d';g.strokeStyle='#fff';g.lineWidth=3*r;g.fill();g.stroke()}const m=game.me;arrow(g,...q(m.x,m.z),m.veh?m.veh.yaw:m.yaw,14*r)}
@@ -1319,9 +1583,9 @@ const SHOPS=/Restoran|Kafe|Market|Eczane|Dükkân|Hızlı|Tatlı|Giyim|Postane/;
 function newJob(t){const m=game.me,{o,h}=places(),D=q=>hypot(q.x-m.x,q.z-m.z),src=t==='kurye'?o.filter(q=>SHOPS.test(q.c)):[...o,...h];
   let c=src.filter(q=>D(q)>90&&D(q)<800);if(c.length<4)c=src.slice().sort((a,b)=>D(a)-D(b)).slice(0,12);const a=pickR(c),far=Math.random()<.2,d=q=>hypot(q.x-a.x,q.z-a.z),dst=(t==='kurye'?Math.random()<.75?h:o:Math.random()<.55?o:h);let e=dst.filter(q=>d(q)>(far?1500:350)&&d(q)<(far?5500:1700));if(!e.length)e=dst.filter(q=>d(q)>350);const b=pickR(e),L=route(a.x,a.z,b.x,b.z).L;
   game.job={t,s:0,a,b,L,pay:Math.round((t==='taksi'?60+L*.24:45+L*.2)/5)*5,who:YOLCU(),hit:0,w:0,max:L/8.5+45};target(a);return game.job}
-const target=t=>{game.tgt=t;game.rtT=0;game.rt=null;if(t){game.rt=route(game.me.x,game.me.z,t.x,t.z,!game.me.veh)}};
-function endJob(){game.job=null;target(null)}
-function jobStep(dt){const j=game.job,m=game.me,v=m.veh;if(!j){if(game.tgt&&hypot(game.tgt.x-m.x,game.tgt.z-m.z)<9){target(null);say('Vardın.')}return}
+const target=t=>{game.tgt=t;game.rtT=0;game.rt=null;if(t){game.rt=t.dur?dolRota(game.me.x,game.me.z,t.dur):route(game.me.x,game.me.z,t.x,t.z,!game.me.veh)}};
+function endJob(){const j=game.job;game.job=null;target(null);if(j?.t==='dolmus')dolBirak(j)}
+function jobStep(dt){const j=game.job,m=game.me,v=m.veh;if(j?.t==='dolmus')return dolAdim(dt);if(!j){if(game.tgt&&hypot(game.tgt.x-m.x,game.tgt.z-m.z)<9){target(null);say('Vardın.')}return}
   const t=j.s<2?j.a:j.b,d=hypot(t.x-m.x,t.z-m.z),still=!v||abs(v.v)<.8;if(j.s===2)j.left-=dt;
   if(j.t==='taksi'){if(j.s===0&&d<9&&still){if(v?.k!=='taksi'){if(!(j.warn>simT)){say('Yolcu taksi bekliyor. Taksinle gel.');j.warn=simT+5}}else{j.s=1;j.w=0;say('Yolcu geliyor, bekle.')}}
     if(j.s===1){j.w+=dt/1.6;if(v?.k!=='taksi'||abs(v.v)>3||d>14){j.s=0;j.w=0}else if(j.w>=1){j.s=2;j.left=j.max;say(j.b.n+' lütfen!',3.5);beep(500,.12);target(j.b)}}
@@ -1329,25 +1593,26 @@ function jobStep(dt){const j=game.job,m=game.me,v=m.veh;if(!j){if(game.tgt&&hypo
   else{if(j.s===0&&d<(v?7:4)&&still){j.s=2;j.left=j.max*(v?1:2.4);say('Paketi aldın. Götür: '+j.b.n,3.5);ding();target(j.b)}else if(j.s===2&&d<(v?7:4)&&still)done()}
   function done(){const tip=j.left>0?Math.round(j.pay*.35*min(1,j.left/j.max*1.6)*max(0,1-j.hit*.25)/5)*5:0,big=j.t==='kurye'&&v&&CARS[v.k].big?1.5:1,tot=Math.round(j.pay*big)+tip;game.done++;game.after={ch:j.who,x:j.b.sx,z:j.b.sz,t:j.t==='taksi'?9:0};endJob();pay(tot,(j.t==='taksi'?'Yolcu indi. ':'Teslim edildi. ')+(tip?lira(tip)+' bahşiş dahil.':'Geç kaldığın için bahşiş yok.'))}}
 function jobCard(){const j=game.job,e=$g('#isk'),t=game.tgt;e.hidden=!t;if(!t)return;const m=game.me,L=game.rt?game.rt.L:hypot(t.x-m.x,t.z-m.z),dd=L>950?(L/1000).toFixed(1).replace('.',',')+' km':Math.round(L/10)*10+' m';
+  if(j?.t==='dolmus'){const du=m.veh?.k==='dolmus';$g('#isk b').textContent=!du?'Dolmuşa bin':j.mb?'Müsait bir yerde dur!':'Durak '+(j.i+1)+'/'+j.H.length+': '+t.n;$g('#isk span').textContent=(j.mb?Math.ceil(j.mb.t)+' sn':j.faz==='dur'?'Yolcular biniyor.':dd)+' · Yolcu '+j.yol+'/'+DKOL+' · '+lira(j.kas)+' · Memnuniyet %'+Math.round(j.mem);$g('#birak').textContent='İşi bırak';return}
   $g('#isk b').textContent=j?(j.s<2?(j.t==='taksi'?'Yolcuyu al: ':'Paketi al: ')+j.a.n:(j.t==='taksi'?'Yolcuyu bırak: ':'Teslim et: ')+j.b.n):t.n||'İşaretlediğin yer';$g('#isk span').textContent=dd+(j?' · '+lira(j.pay)+(j.s===2?' · '+(j.left>0?Math.ceil(j.left)+' sn':'geç kaldın'):''):'');$g('#birak').textContent=j?'İşi bırak':'İşareti kaldır'}
 
 /* ---------- paneller ---------- */
 function panel(k){const e=$g('#pn');game.panel=k||null;e.hidden=!k||k==='harita';$g('#bharita').hidden=k!=='harita';for(const b of['gaz','fren'])$g('#'+b).classList.remove('on');game.gas=game.brk=0;game.jx=game.jy=0;knob();okSet(0);if(!k)return ask();if(k==='harita'){Object.assign(BM,{x:game.me.x,z:game.me.z,s:game.tgt?clamp(300/hypot(game.tgt.x-game.me.x,game.tgt.z-game.me.z),.09,.9):.6});requestAnimationFrame(bigMap);return}
   e.innerHTML='';const el=(t,x,p=e,c='')=>{const q=document.createElement(t);q.textContent=x;q.className=c;p.append(q);return q},row=(a,b,bt,f,dis,ac)=>{const r=el('div','',e,'sat'),d=el('div',a,r);el('small',b,d);const q=el('button',bt,r,'b'+(ac?' a':''));q.disabled=!!dis;q.onclick=f};
-  if(k==='is'){el('h2','İş bul');row('Taksi yolcusu','Taksinle yolcuyu al, istediği yere bırak. Hızlı ve kazasız sürersen bahşiş var.','Al',()=>{panel();const j=newJob('taksi');say('Yolcu bekliyor: '+j.a.n)},game.job,1);row('Kurye paketi','Paketi dükkândan al, adrese götür. Motosiklet, araba ya da yürüyerek olur.','Al',()=>{panel();const j=newJob('kurye');say('Paket hazır: '+j.a.n)},game.job,1);if(game.job)el('p','Önce elindeki işi bitir ya da bırak.')}
-  if(k==='garaj'){el('h2','Garaj');el('p','Çağırdığın araç yakınındaki yola gelir.');for(const c in CARS){const C=CARS[c],o=game.own.find(v=>v.k===c),d=o&&o.on?hypot(o.x-game.me.x,o.z-game.me.z):0;
+  if(k==='is'){el('h2','İş bul');row('Taksi yolcusu','Taksinle yolcuyu al, istediği yere bırak. Hızlı ve kazasız sürersen bahşiş var.','Al',()=>{panel();const j=newJob('taksi');say('Yolcu bekliyor: '+j.a.n)},game.job,1);row('Kurye paketi','Paketi dükkândan al, adrese götür. Motosiklet, araba ya da yürüyerek olur.','Al',()=>{panel();const j=newJob('kurye');say('Paket hazır: '+j.a.n)},game.job,1);row('Dolmuş şoförlüğü','Bu bir şehir minibüsü. Duraklardan yolcu al, para üstünü doğru ver, isteyen yolcuyu yolda indir.','Al',()=>{panel();dolBasla()},game.job,1);if(game.job)el('p','Önce elindeki işi bitir ya da bırak.')}
+  if(k==='garaj'){el('h2','Garaj');el('p','Çağırdığın araç yakınındaki yola gelir.');for(const c in CARS){const C=CARS[c];if(C.is)continue;const o=game.own.find(v=>v.k===c),d=o&&o.on?hypot(o.x-game.me.x,o.z-game.me.z):0;
       if(o)row(C.n,o===game.me.veh?'Şu an kullanıyorsun':(o.on?Math.round(d)+' m uzakta':'Garajda')+' · en çok '+Math.round(C.v*3.6)+' km/sa','Çağır',()=>{callCar(o);panel()},o===game.me.veh);else row(C.n,lira(C.p)+' · en çok '+Math.round(C.v*3.6)+' km/sa'+(C.big?' · büyük yük, kuryede 1,5 kat ücret':C.off?' · arazide hızlı':''),'Satın al',()=>{const v={k:c,v:0,steer:0,spin:0,lean:0};game.own.push(v);callCar(v);pay(-C.p,C.n+' artık senin.');panel()},game.money<C.p,1)}}
   if(k==='grafik'){el('h2','Grafik');el('p','Otomatik, cihazının hızını ölçüp görüntüyü kendi ayarlar. Seçince oyun yeniden açılır, kaydın durur.');for(const[q,a,b]of[['oto','Otomatik','Önerilen, her cihaza uyar'],['dusuk','Hafif','En akıcı, sade görüntü'],['orta','Orta','Dengeli'],['yuksek','Yüksek','Güçlü cihazlar için, en ayrıntılı']])row(a,b,q===KAL?'Seçili':'Seç',()=>{store();try{localStorage.setItem('ec-grafik',q);localStorage.removeItem('ec-sev')}catch(x){}location.reload()},q===KAL)}
-  if(k==='arac')aracPanel(el,row);
+  if(k==='arac')aracPanel(el,row);if(k==='dolson')return dolSonPanel(el,row);
   if(k==='kar'){el('h2','Hava durumu');row('Yağmur','Yollar ıslanır, fren mesafesi uzar',['Kapalı','Arada bir','Sürekli'][AY.yag],()=>{ayarla({yag:(AY.yag+1)%3});panel('kar')},0,AY.yag);row('Kar yağışı','Oyun takılırsa azalt ya da kapat',['Kapalı','Az','Çok'][AY.kar],()=>{ayarla({kar:(AY.kar+2)%3});panel('kar')},0,AY.kar);row('Yerdeki kar','Çatılar ve sokaklar beyaz, yollar kaygan olur',AY.yer?'Açık':'Kapalı',()=>{ayarla({yer:!AY.yer});panel('kar')},0,AY.yer)}
-  if(k==='menu'){e.innerHTML=LOGO;el('h2','Oyun durdu');el('p',game.done+' iş tamamladın. 1 oyun saati 1 dakika sürer.');const b=el('div','',e,'bar'),B=(t,f,a)=>{el('button',t,b,'b'+(a?' a':'')).onclick=f};B('Devam et',()=>panel(),1);B('Karakteri değiştir',()=>{panel();create()});B('Grafik: '+{oto:'Otomatik',dusuk:'Hafif',orta:'Orta',yuksek:'Yüksek'}[KAL],()=>panel('grafik'));B('Hava durumu',()=>panel('kar'));B(game.mute?'Sesi aç':'Sesi kapat',()=>{game.mute=!game.mute;panel();sound()});if(document.fullscreenEnabled)B(document.fullscreenElement?'Tam ekrandan çık':'Tam ekran',()=>{panel();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})});B('Ana ekran',()=>{panel();title()})}
+  if(k==='menu'){e.innerHTML=LOGO;el('h2','Oyun durdu');el('p',game.done+' iş tamamladın. 1 oyun saati 1 dakika sürer.');const b=el('div','',e,'bar'),B=(t,f,a)=>{el('button',t,b,'b'+(a?' a':'')).onclick=f};B('Devam et',()=>panel(),1);B('Karakteri değiştir',()=>{panel();create()});B('Grafik: '+{oto:'Otomatik',dusuk:'Hafif',orta:'Orta',yuksek:'Yüksek'}[KAL],()=>panel('grafik'));B('Hava durumu',()=>panel('kar'));B(game.mute?'Sesi aç':'Sesi kapat',()=>{game.mute=!game.mute;panel();sound()});if(document.fullscreenEnabled)B(document.fullscreenElement?'Tam ekrandan çık':'Tam ekran',()=>{panel();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})});B(EN?'Türkçe':'English',()=>{store();dilSec(EN?'tr':'en')});B('Ana ekran',()=>{panel();title()})}
   else{const b=el('div','',e,'bar');el('button','Kapat',b,'b').onclick=()=>panel()}ask()}
 function callCar(v){const m=game.me,s=roadSpot(m.x,m.z,v);Object.assign(v,s,{on:1,v:0,steer:0,lean:0,y:ground(s.x,s.z),pt:0});say(CARS[v.k].n+' yolda, '+max(3,Math.round(hypot(s.x-m.x,s.z-m.z)))+' m yakınında.')}
 
 /* ---------- karakter oluşturma ---------- */
 function create(){game.mode='yarat';const m=game.me;if(m.veh)exitCar(1);game.job&&endJob();$g('#hud').hidden=true;const e=$g('#yar');e.hidden=false;game.cy=m.yaw;game.face=0;
   const draw=()=>{const c=game.ch,sc=e.scrollTop;e.innerHTML='';const el=(t,x,p,cl)=>{const q=document.createElement(t);q.textContent=x;if(cl)q.className=cl;p.append(q);return q};el('h2','Karakterini oluştur',e);
-    const ad=el('input','',e);ad.id='ad';ad.placeholder='Adın';ad.maxLength=16;ad.value=c.name||'';ad.setAttribute('aria-label','Adın');ad.oninput=()=>c.name=ad.value.trim();
+    const ad=el('input','',e);ad.id='ad';ad.placeholder=CV('Adın');ad.maxLength=16;ad.value=c.name||'';ad.setAttribute('aria-label','Adın');ad.oninput=()=>c.name=ad.value.trim();
     const R=t=>{const r=el('div','',e,'r');el('span',t,r);return r},T=(r,t,on,f)=>{const b=el('button',t,r,'t');b.setAttribute('aria-pressed',!!on);b.onclick=()=>{f();draw()}};
     const g=c.kind[0];let r=R('Kişi');T(r,'Erkek',g==='m',()=>{if(g!=='m')c.kind='m1'});T(r,'Kadın',g==='w',()=>{if(g!=='w')c.kind='w1'});
     r=R('Kıyafet');for(const[k,,n]of KINDS)if(k[0]===g)T(r,n,c.kind===k,()=>{c.kind=k;game.face=0});
@@ -1357,11 +1622,11 @@ function create(){game.mode='yarat';const m=game.me;if(m.veh)exitCar(1);game.job
 function startPlay(){game.mode='oyna';$g('#hud').hidden=false;hudMoney();cam.yaw=Math.atan2(-cos(game.me.yaw),-sin(game.me.yaw));cam.pit=.16;game.cd=4.4;if(!game.seen){game.seen=1;say('Taksin ve motosikletin yanında. Yaklaşıp “Bin”e bas.',5)}store()}
 function init(s){const st=RG.start;game={gun:new Date().getDay(),ch:s?.ch||{name:'',kind:'m1',skin:1,hair:0,top:3,bot:0,beard:0,pat:0,eye:.3},money:s?.money??250,done:s?.done||0,own:[],me:{x:s?.x??st.x,z:s?.z??st.z,yaw:st.yaw,y:0,vy:0,air:0,sp:0,ph:0,veh:null},fp:false,jx:0,jy:0,gas:0,brk:0,look:0,cd:4.4,draw:{man:[],car:[],bike:[]},seen:0,mute:false,peds:[],pt:0,panel:null,job:null,tgt:null,rt:null,h0:s?.hour??9};
   const m=game.me;if(!s){const t=roadSpot(m.x,m.z),roof=(x,z)=>(gB.get(ck(x,z))||[]).some(o=>inPoly(o.q,x,z));let b=1e9,B0=null;for(let r=3;r<40;r+=2.5)for(let i=0;i<16;i++){const x=t.x+cos(i*.39)*r,z=t.z+sin(i*.39)*r,n=nearRoad(x,z);if(!n||n[0]<1||n[0]>7||pushOut(x,z,1.2)[2])continue;let c=0;for(let k=0;k<12;k++)for(const q of[2,5,9])if(roof(x+cos(k*.52)*q,z+sin(k*.52)*q))c+=q<6?3:1;if(c*3+r<b)b=c*3+r,B0=[x,z]}if(B0){m.x=B0[0];m.z=B0[1]}m.yaw=Math.atan2(t.z-m.z,t.x-m.x)}{const p=pushOut(m.x,m.z,.4);m.x+=p[0];m.z+=p[1]}m.y=ground(m.x,m.z);
-  for(const k of new Set(['taksi','moto',...(s?.own||[])]))if(CARS[k])game.own.push({k,v:0,steer:0,spin:0,lean:0,on:0,yk:s?.ar?.[k]?.[0]??1,hs:s?.ar?.[k]?.[1]??0,dn:s?.ar?.[k]?.[2]||null});for(const[i,v]of game.own.slice(0,2).entries()){const w=game.own[0],q=i&&w.on?roadSpot(w.x-cos(w.yaw)*7,w.z-sin(w.yaw)*7,v):roadSpot(m.x,m.z,v);Object.assign(v,q,{on:1,y:ground(q.x,q.z),pt:0})}
+  for(const k of new Set(['taksi','moto',...(s?.own||[])]))if(CARS[k]&&!CARS[k].is)game.own.push({k,v:0,steer:0,spin:0,lean:0,on:0,yk:s?.ar?.[k]?.[0]??1,hs:s?.ar?.[k]?.[1]??0,dn:s?.ar?.[k]?.[2]||null});for(const[i,v]of game.own.slice(0,2).entries()){const w=game.own[0],q=i&&w.on?roadSpot(w.x-cos(w.yaw)*7,w.z-sin(w.yaw)*7,v):roadSpot(m.x,m.z,v);Object.assign(v,q,{on:1,y:ground(q.x,q.z),pt:0})}
   $g('#gor').textContent='1. şahıs'}
-function title(){store();if(game.mode==='oyna'||game.mode==='yarat'){if(game.mode==='oyna')game.h0=hour;if(game.me.veh)exitCar(1);game.job&&endJob()}engine(null);game.mode='baslik';hour=9.4;$g('#hud').hidden=$g('#yar').hidden=true;const e=$g('#bas'),s=readSave();e.hidden=false;e.innerHTML=LOGO+'<div>'+'<b class="yb">Yeni: trafik ışıkları, yağmur, dolmuş, cumartesi pazarı</b>'+'<div class="bar"></div><p>Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://github.com/microsoft/GlobalMLBuildingFootprints" target="_blank" rel="noopener">Microsoft</a>, <a href="https://dataspace.copernicus.eu/" target="_blank" rel="noopener">Copernicus</a>, <a href="https://esa-worldcover.org/" target="_blank" rel="noopener">ESA WorldCover</a></p></div>';
+function title(){store();if(game.mode==='oyna'||game.mode==='yarat'){if(game.mode==='oyna')game.h0=hour;if(game.me.veh)exitCar(1);game.job&&endJob()}engine(null);game.mode='baslik';radyoAdim();hour=9.4;$g('#hud').hidden=$g('#yar').hidden=true;const e=$g('#bas'),s=readSave();e.hidden=false;e.innerHTML=LOGO+'<div>'+'<b class="yb">Yeni: dolmuş şoförü ol, radyoyu aç</b>'+'<div class="bar"></div><p>Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://github.com/microsoft/GlobalMLBuildingFootprints" target="_blank" rel="noopener">Microsoft</a>, <a href="https://dataspace.copernicus.eu/" target="_blank" rel="noopener">Copernicus</a>, <a href="https://esa-worldcover.org/" target="_blank" rel="noopener">ESA WorldCover</a></p></div>';
   const b=e.querySelector('.bar'),B=(t,f,a)=>{const q=document.createElement('button');q.textContent=t;if(a)q.className='a';q.onclick=()=>f(q);b.append(q)},go=f=>{sound();e.hidden=true;e.innerHTML='';f()};
-  if(s?.ch){B('Devam et',()=>go(()=>{hour=game.h0;startPlay()}),1);let sure=0;B('Yeni oyun',q=>{if(!sure){sure=1;q.textContent='Kayıt silinsin mi? Evet';return}try{localStorage.removeItem(SAVE)}catch(x){}go(()=>{init(null);hour=9;create()})})}else B('Oyna',()=>go(()=>{hour=game.h0;create()}),1);ask()}
+  if(s?.ch){B('Devam et',()=>go(()=>{hour=game.h0;startPlay()}),1);let sure=0;B('Yeni oyun',q=>{if(!sure){sure=1;q.textContent='Kayıt silinsin mi? Evet';return}try{localStorage.removeItem(SAVE)}catch(x){}go(()=>{init(null);hour=9;create()})})}else B('Oyna',()=>go(()=>{hour=game.h0;create()}),1);B(EN?'Türkçe':'English',()=>dilSec(EN?'tr':'en'));ask()}
 function begin(){if(!HD){$('msg').textContent=typeof DecompressionStream==='undefined'?'Tarayıcın eski, oyun açılamadı. Tarayıcını güncelle ya da Chrome ile dene.':'Oyun açılamadı. Bağlantını kontrol edip sayfayı yenile.';$('bar').hidden=true;return}buildX();net();ui=document.createElement('div');ui.id='game';ui.innerHTML=UI;$('c').after(ui);wire();cap=Q.cap;init(readSave());setPlay(true);title();$('load').remove()}
 
 /* ---------- denetimler ---------- */
@@ -1372,7 +1637,7 @@ function wire(){const st=$g('#stick');let id=null;const mv=e=>{const b=st.getBou
   st.onpointerdown=e=>{id=e.pointerId;st.setPointerCapture(id);sound();mv(e)};st.onpointermove=e=>{if(e.pointerId===id)mv(e)};st.onpointerup=st.onpointercancel=e=>{if(e.pointerId!==id)return;id=null;if(game){game.jx=game.jy=0;knob()}};
   const ok=$g('#ok');let oi=null;const om=e=>{const b=ok.getBoundingClientRect();okSet(loc(e.clientX,e.clientY)[0]<loc(b.left+b.width/2,b.top+b.height/2)[0]?-1:1)};ok.onpointerdown=e=>{oi=e.pointerId;ok.setPointerCapture(oi);sound();om(e)};ok.onpointermove=e=>{if(e.pointerId===oi)om(e)};ok.onpointerup=ok.onpointercancel=e=>{if(e.pointerId!==oi)return;oi=null;okSet(0)};
   for(const[b,k]of[['gaz','gas'],['fren','brk']]){const q=$g('#'+b);q.onpointerdown=e=>{q.setPointerCapture(e.pointerId);sound();game[k]=1;q.classList.add('on')};q.onpointerup=q.onpointercancel=()=>{if(game)game[k]=0;q.classList.remove('on')}}
-  $g('#zip').onpointerdown=jump;$g('#hiz').onpointerdown=()=>panel('arac');$g('#bin').onclick=useCar;$g('#korna').onclick=()=>{sound();horn()};$g('#gor').onclick=swapView;$g('#isb').onclick=()=>panel('is');$g('#gar').onclick=()=>panel('garaj');$g('#men').onclick=()=>panel('menu');$g('#mini').onclick=()=>panel('harita');$g('#birak').onclick=()=>{endJob();say('Bırakıldı.')};
+  $g('#zip').onpointerdown=jump;$g('#rad').onclick=radyoDeg;$g('#hiz').onpointerdown=()=>panel('arac');$g('#bin').onclick=useCar;$g('#korna').onclick=()=>{sound();horn()};$g('#gor').onclick=swapView;$g('#isb').onclick=()=>panel('is');$g('#gar').onclick=()=>panel('garaj');$g('#men').onclick=()=>panel('menu');$g('#mini').onclick=()=>panel('harita');$g('#birak').onclick=()=>{endJob();say('Bırakıldı.')};
   ui.addEventListener('contextmenu',e=>e.preventDefault());
   const bc=$g('#bharita canvas'),bp=new Map();let bm=0,bl=0;bc.onpointerdown=e=>{bc.setPointerCapture(e.pointerId);bp.set(e.pointerId,loc(e.clientX,e.clientY));bm=bp.size>1?99:0;bl=0};bc.onpointermove=e=>{const p=bp.get(e.pointerId);if(!p)return;const l0=loc(e.clientX,e.clientY),dx=l0[0]-p[0],dy=l0[1]-p[1];p[0]=l0[0];p[1]=l0[1];bm+=abs(dx)+abs(dy);if(bp.size===1){BM.x-=dx/BM.s;BM.z-=dy/BM.s}else{const[a,b]=[...bp.values()],l=hypot(a[0]-b[0],a[1]-b[1]);if(bl)BM.s=clamp(BM.s*l/bl,.06,2.5);bl=l}BM.x=clamp(BM.x,-W,W);BM.z=clamp(BM.z,-H,H);requestAnimationFrame(bigMap)};
   bc.onpointerup=bc.onpointercancel=e=>{if(!bp.delete(e.pointerId))return;bl=0;if(e.type==='pointerup'&&bm<12){const l0=loc(e.clientX,e.clientY),x=BM.x+(l0[0]-bc.clientWidth/2)/BM.s,z=BM.z+(l0[1]-bc.clientHeight/2)/BM.s;if(game.job){$g('#bharita .n').textContent='İş sürerken yol, işin adresine gider.';return}const n=nearN(x,z);target(hypot(n.p[0]-x,n.p[1]-z)<120?{x:n.p[0],z:n.p[1]}:{x,z});bigMap()}};
@@ -1404,16 +1669,16 @@ const setY=(v,dt)=>{const w=CARS[v.k].wb/2,a=ground(v.x+cos(v.yaw)*w,v.z+sin(v.y
 function walkMe(m,dt){const l=min(1,hypot(game.ax,game.ay)),y=cam.yaw;let T=0;if(l>.12){const f=[-sin(y),-cos(y)],r=[cos(y),-sin(y)],dx=f[0]*game.ay+r[0]*game.ax,dz=f[1]*game.ay+r[1]*game.ax,h=Math.atan2(dz,dx);T=l<.55?1.7*l/.55:mix(1.7,6,(l-.55)/.45);if(game.fp){m.yaw+=wrapA(Math.atan2(-cos(y),-sin(y))-m.yaw)*min(1,dt*14);m.mv=h}else{m.yaw+=wrapA(h-m.yaw)*min(1,dt*11);m.mv=m.yaw}}else if(game.fp)m.yaw=Math.atan2(-cos(y),-sin(y));
   m.sp+=(T-m.sp)*min(1,dt*(m.air>0?2:9));const d=m.sp*dt,h=m.mv??m.yaw;m.x+=cos(h)*d;m.z+=sin(h)*d;m.ph+=d*mix(4.4,2.15,clamp((m.sp-1.8)/2.6,0,1));for(let i=0;i<2;i++){const p=pushOut(m.x,m.z,.32);if(!p[2])break;m.x+=p[0];m.z+=p[1]}
   m.x=clamp(m.x,-W+4,W-4);m.z=clamp(m.z,-H+4,H-4);const g=ground(m.x,m.z);if(m.air>0){m.vy-=13*dt;m.y+=m.vy*dt;m.air+=dt;if(m.y<=g&&m.vy<0){m.y=g;m.air=0;m.vy=0}}else m.y=g}
-function gameStep(dt){const G=game,m=G.me;if(G.panel){engine(null);return}
+function gameStep(dt){const G=game,m=G.me;if(G.panel){engine(null);radyoAdim();return}
   const kx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),ky=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0);G.ax=clamp((m.veh?G.ok||0:G.jx)+kx,-1,1);G.ay=clamp(G.jy+ky,-1,1);G.agas=max(G.gas,ky>0?1:0);G.abrk=max(G.brk,ky<0?1:0);
   if(G.mode==='baslik'){sceneList(dt);const c=PL.find(o=>o.m==='celsus');Object.assign(cam,{x:c.x,z:c.z,d:60});HL[3]=0;return}
   if(G.mode==='yarat'){m.sp=0;m.y=ground(m.x,m.z);sceneList(dt);return}
   if((G.pt-=dt)<0){G.pt=.5;G.peds=folk.filter(q=>q[7]>0&&abs(q[0]-m.x)<45&&abs(q[2]-m.z)<45);traffic();if(G.tgt&&G.rt){const r=G.rt.p;let b=1e9,bi=1;for(let i=1;i<min(r.length,40);i++){const d=segD([r[i-1],r[i]],m.x,m.z)[0];if(d<b-.01)b=d,bi=i}if(b>35)target(G.tgt);else{r.splice(0,bi,[m.x,m.z]);let L=0;for(let i=1;i<r.length;i++)L+=hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);G.rt.L=L}}}
-  const n=Math.ceil(dt/.034),h=dt/n;for(let i=0;i<n;i++)m.veh?driveMe(m.veh,h):walkMe(m,h);if(m.veh){setY(m.veh,dt);m.x=m.veh.x;m.z=m.veh.z;m.y=m.veh.y;m.yaw=m.veh.yaw}engine(m.veh);jobStep(dt);hayatAdim(dt);if(G.after&&(G.after.t-=dt)<=0)G.after=null;
+  const n=Math.ceil(dt/.034),h=dt/n;for(let i=0;i<n;i++)m.veh?driveMe(m.veh,h):walkMe(m,h);if(m.veh){setY(m.veh,dt);m.x=m.veh.x;m.z=m.veh.z;m.y=m.veh.y;m.yaw=m.veh.yaw}engine(m.veh);jobStep(dt);hayatAdim(dt);radyoAdim();if(G.after&&(G.after.t-=dt)<=0)G.after=null;
   // kamera arkadan gelir
   if(simT>G.look){const b=Math.atan2(-cos(m.yaw),-sin(m.yaw)),v=m.veh;if(v){if(abs(v.v)>.6||G.fp)cam.yaw+=wrapA(b-cam.yaw)*min(1,dt*(G.fp?12:3.2));cam.pit+=((G.fp?fpPit():.2)-cam.pit)*min(1,dt*2)}else if(!G.fp&&m.sp>1)cam.yaw+=wrapA(b-cam.yaw)*min(1,dt*1.1*abs(G.ax))}
   const D=m.veh?CARS[m.veh.k].bike?5.4:CARS[m.veh.k].m==='van'?10.5:8.3:4.2;G.cd+=(D+(m.veh?min(2.2,abs(m.veh.v)*.07):0)-G.cd)*min(1,dt*3);sceneList(dt);
-  if((G.ut=(G.ut||0)-dt)<0){G.ut=HAFIF?.13:.06;const v=m.veh,c=!v&&nearCar();miniMap();jobCard();$g('#saat').textContent=GUN[G.gun]+' '+String(floor(hour)).padStart(2,'0')+':'+String(floor(hour%1*60)).padStart(2,'0');for(const[k,s]of[['zip',!v],['gaz',v],['fren',v],['korna',v],['ok',v],['stick',!v]])$g('#'+k).hidden=!s;const b=$g('#bin');b.hidden=!(v||c);b.textContent=v?'İn':'Bin';const hz=$g('#hiz');hz.hidden=!v;$g('#korna').textContent=v&&CARS[v.k].siren?'Siren':'Korna';if(v)hz.innerHTML=Math.round(abs(v.v)*3.6)+'<small>km/sa</small><span class="gs'+(yak(v)<.15?' az':'')+'">Benzin<i><u style="width:'+Math.round(yak(v)*100)+'%"></u></i></span>'+(hsr(v)>.02?'<span class="gs'+(hsr(v)>.5?' az':'')+'">Hasar<i><u style="width:'+Math.round(hsr(v)*100)+'%"></u></i></span>':'');const yi=yerIsi(),ib=$g('#ist');ib.hidden=!yi;if(yi){ib.textContent=yi[0];ib.onclick=yi[1]}}
+  if((G.ut=(G.ut||0)-dt)<0){G.ut=HAFIF?.13:.06;const v=m.veh,c=!v&&nearCar();miniMap();jobCard();$g('#saat').textContent=GUN[G.gun]+' '+String(floor(hour)).padStart(2,'0')+':'+String(floor(hour%1*60)).padStart(2,'0');for(const[k,s]of[['zip',!v],['gaz',v],['fren',v],['korna',v],['ok',v],['stick',!v]])$g('#'+k).hidden=!s;const b=$g('#bin');b.hidden=!(v||c);b.textContent=v?'İn':'Bin';const hz=$g('#hiz');hz.hidden=!v;$g('#rad').hidden=!v||!!CARS[v.k].bike;$g('#korna').textContent=v&&CARS[v.k].siren?'Siren':'Korna';if(v)hz.innerHTML=Math.round(abs(v.v)*3.6)+'<small>km/sa</small><span class="gs'+(yak(v)<.15?' az':'')+'">Benzin<i><u style="width:'+Math.round(yak(v)*100)+'%"></u></i></span>'+(hsr(v)>.02?'<span class="gs'+(hsr(v)>.5?' az':'')+'">Hasar<i><u style="width:'+Math.round(hsr(v)*100)+'%"></u></i></span>':'');const yi=yerIsi(),ib=$g('#ist');ib.hidden=!yi;if(yi){ib.textContent=yi[0];ib.onclick=yi[1]}}
   if((G.st=(G.st||0)+dt)>10){G.st=0;store()}}
 function simTick(dt){simT+=dt;for(const v of mov)drive(v,dt);if(rail)runTrain(dt);gameStep(dt)}
 function traffic(){const m=game.me,E=net().E;for(let i=0;i<mov.length;i++){const v=mov[i];if(i>=42&&hypot(v.x-m.x,v.z-m.z)>60)continue;if(ahead(v)&&v.v<.5)v.bl=(v.bl||0)+.5;else v.bl=max(0,(v.bl||0)-.1);if((v.dol||hypot(v.x-m.x,v.z-m.z)<460)&&(v.bl||0)<7)continue;for(let k=0;k<8;k++){const a=Math.random()*6.28,r=150+Math.random()*250,c=E.get(floor((m.x+cos(a)*r)/100)+','+floor((m.z+sin(a)*r)/100));if(!c)continue;const e=pickR(c);if(hypot(e[0].p[0]-m.x,e[0].p[1]-m.z)<110)continue;v.a=e[0];[v.b,v.o]=e[1];v.t=0;v.yaw=null;v.v=5;v.bl=0;drive(v,.001);break}}}
@@ -1448,7 +1713,7 @@ const HL=new Float32Array(8);
 (async()=>{try{
   if(!gl)throw Error('Bu tarayıcıda WebGL 2 kapalı; 3D sahne açılamıyor.');
   const[D,sa,co]=await Promise.all([load(),pic(RG.dir+'sat.jpg'),pic(RG.dir+'cover.png')]);SAT=sa;{const c=document.createElement('canvas');c.width=co.width;c.height=co.height;const g=c.getContext('2d');g.drawImage(co,0,0);COV={w:co.width,h:co.height,d:g.getImageData(0,0,co.width,co.height).data}}await new Promise(r=>setTimeout(r,20));layout();build(D);setup();if(cv.clientWidth<600)cam.d=620;
-  dirty=false;setPlay(play);clock();loadModels().then(()=>{if(!dead)begin()});window.__s={AY,ISE,ISK,ISL,DUR,BNZ,KMR,PZ,YG,isHal,hasar,pazarAcik,get TMR(){return TMR},ayarla,NYP,mov,tren(){const i=3,s=rail.s-30+i*19.6,q=railAt(s-7),r=railAt(s+7);return{x:(q[0]+r[0])/2,z:(q[1]+r[1])/2,yaw:Math.atan2(r[1]-q[1],r[0]-q[0])}},get sev(){return[sev,tavan,cap,KAL]},step:simTick,MAP:()=>MAPD,gX,gB,ck,inPoly,segD,nearRoad,get game(){return game},title,panel,newJob,pushOut,useCar,startPlay,places,route,roadSpot,swapView,get t(){return simT},get hd(){return HD&&Object.fromEntries(Object.entries(hs2).filter(e=>e[1].n).map(e=>[e[0],e[1].n]))},ground,nearRoad,inPoly,added,newLots,get prog(){return P},skip(t){film.t=t},get film(){return film&&film.t},set rel(v){relOn=v},cars,parks:()=>parks,bench,folk,cam,ask,pick,fly,B,setPlay,set h(v){hour=v},get n(){return{b:B.length,sat:B.filter(o=>o.m).length,lots:added.lots,mov:mov.length,g:G.n,m:M.n,trees:trees.length,cars:cars.length,rails:RL.n,car:PM.sedan?.n,man:PM.man?.n,bench:bench.length,lamps:lamps.length,folk:folk.length,signs:signs.length,rail:rail?.L,E:mov.E.length}}};
+  dirty=false;setPlay(play);clock();loadModels().then(()=>{if(!dead)begin()});window.__s={dolBasla,dolVer,dolKaldir,CV,radyoUret,RAD,AY,ISE,ISK,ISL,DUR,BNZ,KMR,PZ,YG,isHal,hasar,pazarAcik,get TMR(){return TMR},ayarla,NYP,mov,tren(){const i=3,s=rail.s-30+i*19.6,q=railAt(s-7),r=railAt(s+7);return{x:(q[0]+r[0])/2,z:(q[1]+r[1])/2,yaw:Math.atan2(r[1]-q[1],r[0]-q[0])}},get sev(){return[sev,tavan,cap,KAL]},step:simTick,MAP:()=>MAPD,gX,gB,ck,inPoly,segD,nearRoad,get game(){return game},title,panel,newJob,pushOut,useCar,startPlay,places,route,roadSpot,swapView,get t(){return simT},get hd(){return HD&&Object.fromEntries(Object.entries(hs2).filter(e=>e[1].n).map(e=>[e[0],e[1].n]))},ground,nearRoad,inPoly,added,newLots,get prog(){return P},skip(t){film.t=t},get film(){return film&&film.t},set rel(v){relOn=v},cars,parks:()=>parks,bench,folk,cam,ask,pick,fly,B,setPlay,set h(v){hour=v},get n(){return{b:B.length,sat:B.filter(o=>o.m).length,lots:added.lots,mov:mov.length,g:G.n,m:M.n,trees:trees.length,cars:cars.length,rails:RL.n,car:PM.sedan?.n,man:PM.man?.n,bench:bench.length,lamps:lamps.length,folk:folk.length,signs:signs.length,rail:rail?.L,E:mov.E.length}}};
 }catch(e){$('msg').textContent=e.message;$('bar').hidden=true;console.error(e)}})();
 return{rg:RG,kill(){dead=true;cancelAnimationFrame(anim);try{gl?.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}}}
 }
